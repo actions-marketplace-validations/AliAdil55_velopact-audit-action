@@ -1,0 +1,33 @@
+{
+  "name": "velopact-audit-action",
+  "version": "1.0.0",
+  "description": "Zero-dependency GitHub Action for SBOM copyleft license, AI DLP secret/PII, and MCP security audits with Ed25519 verification badges.",
+  "type": "module",
+  "main": "dist/index.mjs",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "audit:self": "node dist/index.mjs --local"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AliAdil55/velopact-audit-action.git"
+  },
+  "homepage": "https://velopact.com/raas",
+  "keywords": [
+    "github-action",
+    "sbom",
+    "license-audit",
+    "dlp",
+    "secret-scanning",
+    "mcp",
+    "mcp-security",
+    "ed25519",
+    "compliance",
+    "velopact"
+  ],
+  "author": "Ali Wisam Adil <ali@velopact.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

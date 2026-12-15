@@ -1,0 +1,41 @@
+name: Velopact Self-Audit & Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Run Velopact Cryptographic Audit
+        id: velopact
+        uses: ./
+        with:
+          checks: 'all'
+          mcp-url: 'https://velopact.com/mcp'
+          company-name: 'Velopact'
+          fail-on-critical: 'true'
+
+      - name: Print outputs
+        run: |
+          echo "Overall Grade: ${{ steps.velopact.outputs.overall-grade }} (${{ steps.velopact.outputs.overall-score }}/100)"
+          echo "Critical Findings: ${{ steps.velopact.outputs.critical-findings }}"
+          echo "Badge URL: ${{ steps.velopact.outputs.badge-url }}"
+          echo "Verify URL: ${{ steps.velopact.outputs.verify-url }}"

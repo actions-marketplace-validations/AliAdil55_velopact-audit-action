@@ -1,0 +1,71 @@
+name: 'Velopact Cryptographic Audit'
+author: 'Velopact (Ali Wisam Adil)'
+description: 'Run SBOM license, AI DLP secret/PII, and MCP security audits on every PR with a verifiable Ed25519 badge.'
+
+branding:
+  icon: 'shield'
+  color: 'gray-dark'
+
+inputs:
+  checks:
+    description: 'Comma-separated checks to run: all, sbom, dlp, mcp'
+    required: false
+    default: 'all'
+  mcp-url:
+    description: 'Optional remote MCP endpoint URL to probe (auto-detects server.json remotes when omitted)'
+    required: false
+    default: ''
+  manifest-path:
+    description: 'Optional explicit path to package-lock.json, package.json, or requirements.txt'
+    required: false
+    default: ''
+  company-name:
+    description: 'Company or organization name stamped on the audit summary (defaults to repository owner)'
+    required: false
+    default: ''
+  contact-email:
+    description: 'Contact email metadata for audit certificate generation'
+    required: false
+    default: 'ci@velopact.com'
+  comment-pr:
+    description: 'Post or update a single summary comment on pull requests (true/false)'
+    required: false
+    default: 'true'
+  fail-on-critical:
+    description: 'Fail the workflow if critical GPL/AGPL, secret/PII leak, or MCP security findings are detected (true/false)'
+    required: false
+    default: 'false'
+  github-token:
+    description: 'GitHub token used to post or update PR comments'
+    required: false
+    default: ${{ github.token }}
+  api-base:
+    description: 'Velopact API base URL'
+    required: false
+    default: 'https://velopact.com'
+
+outputs:
+  overall-grade:
+    description: 'Combined letter grade across executed checks (A+ to F)'
+  overall-score:
+    description: 'Combined numeric score (0-100)'
+  sbom-grade:
+    description: 'SBOM and copyleft license audit grade'
+  dlp-grade:
+    description: 'AI DLP secret, PII, and prompt-injection audit grade'
+  mcp-grade:
+    description: 'MCP server security audit grade (or skipped)'
+  critical-findings:
+    description: 'Total count of critical findings across all checks'
+  badge-url:
+    description: 'Live SVG badge URL hosted by Velopact'
+  badge-markdown:
+    description: 'Ready-to-paste Markdown snippet for README.md'
+  verify-url:
+    description: 'Public cryptographic verification URL on velopact.com'
+  seal-sig:
+    description: 'Ed25519 cryptographic signature from the Velopact seal'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.mjs'
